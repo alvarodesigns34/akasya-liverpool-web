@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Akasya — Turkish bar & grill, Bold Street, Liverpool</title>
+  <meta name="description" content="Akasya, the charcoal grill on Bold Street. 42 Bold Street, Liverpool. Book a table on 0151 709 7371." />
+  <meta name="theme-color" content="#121614" />
+  <meta name="format-detection" content="telephone=no,address=no,email=no" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://alvarodesigns34.github.io/akasya-liverpool-web/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Akasya — Turkish bar & grill, Bold Street" />
+  <meta property="og:description" content="The charcoal grill on Bold Street. Book a table on 0151 709 7371." />
+  <meta property="og:image" content="https://alvarodesigns34.github.io/akasya-liverpool-web/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* BRIEF 5.0
+       Words: charcoal · Bold Street · generous
+       Palette from the night fascia, copper hood, marble plates, cream chairs:
+         ink #121614, fascia #1C4540, cream #EDE4D4, copper #9A5A32, gold #D4C4A0
+       Type: Fraunces for the name (optical size of a painted sign, not Ottoman costume)
+             Figtree for nav, hours, buttons (a British independent sans)
+       Arc: the street at night → the copper grill → plates → 2021 → the room → people → the phone
+       Norte: a Traveler city dispatch, not Kinfolk, not a kebab-shop template
+    */
+    :root {
+      --ink: #121614;
+      --ink-soft: #2a312e;
+      --fascia: #1C4540;
+      --fascia-deep: #14332f;
+      --cream: #EDE4D4;
+      --cream-soft: #f6f0e6;
+      --muted: #8a8173;
+      --line: #d5cbb8;
+      --copper: #9A5A32;
+      --copper-deep: #7a4526;
+      --gold: #D4C4A0;
+      --font-display: "Fraunces", "Times New Roman", serif;
+      --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+      --header-h: 4.35rem;
+    }
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--header-h);
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+    body.is-locked { overflow: hidden; }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      text-wrap: balance;
+    }
+    p { text-wrap: pretty; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+    }
+    .skip:focus {
+      left: 1rem;
+      top: 1rem;
+      z-index: 90;
+      background: var(--cream);
+      color: var(--ink);
+      padding: 0.5rem 1rem;
+    }
+    .wrap {
+      width: min(78rem, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+    @media (min-width: 640px) {
+      .wrap { width: min(78rem, calc(100% - 3rem)); }
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+      color: var(--cream);
+      background: transparent;
+      transition: background-color 400ms ease;
+    }
+    .site-header.is-solid { background: var(--ink); }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--header-h);
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 1.85rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav button {
+      background: none;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      padding: 0;
+    }
+    .nav a:hover, .nav button:hover { color: var(--gold); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+      padding: 0 1.2rem;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: 0;
+      border-radius: 1px;
+    }
+    .btn:hover { background: var(--gold); }
+    .btn-invert {
+      background: var(--ink);
+      color: var(--cream);
+    }
+    .btn-invert:hover { background: var(--fascia); }
+    .text-link {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 0.28em;
+    }
+    .burger {
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 0;
+      background: transparent;
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+    }
+    .burger svg { width: 22px; height: 22px; }
+    @media (min-width: 880px) {
+      .nav { display: flex; }
+      .burger { display: none; }
+    }
+    .drawer {
+      display: none;
+      background: var(--ink);
+      color: var(--cream);
+      padding: 0.25rem 0 1.25rem;
+      border-top: 1px solid rgb(237 228 212 / 0.12);
+    }
+    .drawer.open { display: block; }
+    .drawer a, .drawer button.linkish {
+      display: flex;
+      align-items: center;
+      min-height: 3rem;
+      width: 100%;
+      background: none;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      font-size: 1.15rem;
+      text-align: left;
+      padding: 0;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      background: var(--ink);
+      color: var(--cream);
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 58% 42%;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgb(18 22 20 / 0.78) 0%,
+        rgb(18 22 20 / 0.22) 36%,
+        rgb(18 22 20 / 0.05) 58%,
+        transparent 76%
+      );
+      pointer-events: none;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      padding: 0 0 6.5rem;
+    }
+    @media (min-width: 880px) {
+      .hero-copy { padding-bottom: 4.5rem; }
+    }
+    .micro {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgb(237 228 212 / 0.78);
+    }
+    .hero h1 {
+      margin: 0.3rem 0 0;
+      font-size: clamp(3.5rem, 12.5vw, 8.8rem);
+      line-height: 0.86;
+      letter-spacing: -0.04em;
+      font-weight: 600;
+    }
+    .hero-line {
+      margin: 1rem 0 0;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 400;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.35rem;
+      margin-top: 1.6rem;
+    }
+    .hero-cta .text-link { color: var(--cream); }
+
+    .sticky-book {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      display: flex;
+      justify-content: center;
+      padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgb(18 22 20 / 0.92), rgb(18 22 20 / 0));
+      pointer-events: none;
+    }
+    .sticky-book .btn { pointer-events: auto; width: min(20rem, 100%); }
+    @media (min-width: 880px) {
+      .sticky-book { display: none; }
+    }
+
+    .identity {
+      display: grid;
+      gap: 0;
+      background: var(--cream-soft);
+    }
+    @media (min-width: 880px) {
+      .identity {
+        grid-template-columns: 1.15fr 0.85fr;
+        min-height: 38rem;
+      }
+    }
+    .identity-photo {
+      min-height: 22rem;
+      overflow: hidden;
+    }
+    .identity-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 40%;
+      min-height: 22rem;
+    }
+    @media (min-width: 880px) {
+      .identity-photo { min-height: 100%; }
+      .identity-photo img { min-height: 38rem; }
+    }
+    .identity-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3.5rem 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .identity-copy { padding: 4.5rem 3.5rem; }
+    }
+    .identity h2 {
+      margin: 0;
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .identity p {
+      margin: 1.1rem 0 0;
+      max-width: 28rem;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .food {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 4.5rem 0 5rem;
+    }
+    .food h2 {
+      margin: 0 0 2.2rem;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      letter-spacing: -0.03em;
+    }
+    .food-chops {
+      position: relative;
+    }
+    .food-chops img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: cover;
+      object-position: 50% 60%;
+    }
+    .food-chops figcaption {
+      margin-top: 0.85rem;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-style: italic;
+    }
+    .food-pair {
+      display: grid;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    @media (min-width: 800px) {
+      .food-pair {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: end;
+        gap: 2rem;
+      }
+    }
+    .food-pair figure:last-child { padding-top: 0; }
+    @media (min-width: 800px) {
+      .food-pair figure:last-child { padding-top: 4.5rem; }
+    }
+    .food-pair img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+    .food-pair figcaption {
+      margin-top: 0.75rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-style: italic;
+    }
+    .food-note {
+      margin: 2.4rem 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .food-note p {
+      margin: 0;
+      font-size: 1rem;
+      color: rgb(237 228 212 / 0.82);
+    }
+    .food-note .text-link { color: var(--cream); }
+
+    .year {
+      background: var(--cream);
+      padding: 5.5rem 0 6rem;
+    }
+    .year .num {
+      font-family: var(--font-display);
+      font-size: clamp(6.5rem, 22vw, 16rem);
+      line-height: 0.8;
+      letter-spacing: -0.06em;
+      font-weight: 600;
+      color: var(--fascia);
+      margin: 0;
+    }
+    .year p {
+      margin: 1.25rem 0 0;
+      max-width: 22rem;
+      font-size: 1.15rem;
+      line-height: 1.5;
+    }
+
+    .place {
+      background: var(--fascia);
+      color: var(--cream);
+    }
+    .place-grid {
+      display: grid;
+    }
+    @media (min-width: 880px) {
+      .place-grid { grid-template-columns: 0.92fr 1.08fr; }
+    }
+    .place-copy {
+      padding: 3.5rem 0;
+    }
+    @media (min-width: 880px) {
+      .place-copy { padding: 4.5rem 3.5rem 4.5rem 0; }
+    }
+    .place h2 {
+      margin: 0;
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      letter-spacing: -0.03em;
+    }
+    address {
+      font-style: normal;
+      margin-top: 1.4rem;
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+    .hours {
+      list-style: none;
+      margin: 1.6rem 0 0;
+      padding: 0;
+      max-width: 22rem;
+      font-size: 0.95rem;
+    }
+    .hours li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.38rem 0;
+      border-bottom: 1px solid rgb(237 228 212 / 0.14);
+    }
+    .hours li.is-today {
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .place-photo {
+      min-height: 22rem;
+    }
+    .place-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 40%;
+      min-height: 22rem;
+    }
+    @media (min-width: 880px) {
+      .place-photo img { min-height: 100%; }
+    }
+    .place .btn {
+      margin-top: 1.6rem;
+    }
+
+    .people {
+      background: var(--cream-soft);
+      padding: 5rem 0 5.5rem;
+    }
+    .quote-main {
+      margin: 0;
+      max-width: 38rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.4vw, 2.55rem);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .quote-main cite {
+      display: block;
+      margin-top: 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .quote-rest {
+      display: grid;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    @media (min-width: 720px) {
+      .quote-rest { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    }
+    .quote-rest blockquote {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.5;
+    }
+    .quote-rest cite {
+      display: block;
+      margin-top: 0.7rem;
+      font-size: 0.75rem;
+      font-style: normal;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .reserve {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 5.5rem 0 6rem;
+      text-align: left;
+    }
+    .reserve h2 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      letter-spacing: -0.03em;
+    }
+    .reserve p {
+      margin: 1rem 0 0;
+      font-size: 1.1rem;
+      max-width: 28rem;
+      color: rgb(237 228 212 / 0.85);
+    }
+    .reserve .btn { margin-top: 1.6rem; }
+    .tel-line {
+      display: block;
+      margin-top: 1.1rem;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+    }
+
+    .site-footer {
+      background: var(--fascia-deep);
+      color: var(--cream);
+      padding: 2.4rem 0 5.5rem;
+      font-size: 0.92rem;
+    }
+    @media (min-width: 880px) {
+      .site-footer { padding-bottom: 2.4rem; }
+    }
+    .footer-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+    }
+    .footer-meta {
+      margin-top: 0.4rem;
+      color: rgb(237 228 212 / 0.72);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 1.1rem;
+    }
+    .footer-links a { text-decoration: underline; text-underline-offset: 0.22em; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgb(18 22 20 / 0.55);
+      display: none;
+      align-items: stretch;
+      justify-content: flex-end;
+    }
+    .overlay.open { display: flex; }
+    .carta {
+      width: min(34rem, 100%);
+      height: 100%;
+      background: var(--cream);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -16px 0 40px rgb(18 22 20 / 0.2);
+    }
+    .carta-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .carta-head h2 {
+      margin: 0;
+      font-size: 1.7rem;
+    }
+    .carta-close {
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 0;
+      background: transparent;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+    .carta-tabs {
+      display: flex;
+      gap: 0.25rem;
+      overflow-x: auto;
+      padding: 0.75rem 1.1rem 0.4rem;
+    }
+    .carta-tabs button {
+      flex: 0 0 auto;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      min-height: 2.5rem;
+      padding: 0 0.7rem;
+      border-bottom: 2px solid transparent;
+    }
+    .carta-tabs button[aria-selected="true"] {
+      color: var(--ink);
+      border-bottom-color: var(--fascia);
+    }
+    .carta-body {
+      overflow: auto;
+      padding: 0.5rem 1.35rem 2rem;
+      flex: 1;
+    }
+    .carta-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .carta-list li {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 1.02rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .site-header { transition: none; }
+    }
+  </style>
+</head>
+<body data-build="akasya-r1-a8f3c1" x-apple-data-detectors="false">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">Akasya</a>
+      <nav class="nav" aria-label="Primary">
+        <button type="button" id="nav-menu">Menu</button>
+        <a href="#grill">The grill</a>
+        <a href="#find">Find us</a>
+        <a class="btn" href="tel:+441517097371">Book a table</a>
+      </nav>
+      <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <div class="drawer wrap" id="drawer" hidden>
+      <button class="linkish" type="button" id="drawer-menu">Menu</button>
+      <a href="#grill" class="drawer-link">The grill</a>
+      <a href="#find" class="drawer-link">Find us</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <img src="img/hero.jpg" alt="Akasya at night on Bold Street: green fascia, gold lettering, copper grill visible through the window, tables on the pavement." width="1600" height="1067" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="wrap hero-copy">
+        <p class="micro">Bold Street, Liverpool · Est. 2021</p>
+        <h1>Akasya</h1>
+        <p class="hero-line">The charcoal grill on Bold Street.</p>
+        <div class="hero-cta">
+          <a class="btn" href="tel:+441517097371">Book a table</a>
+          <button class="text-link" type="button" id="hero-menu">See the menu</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="identity" id="grill">
+      <div class="identity-photo">
+        <img src="img/grill.jpg" alt="The open Turkish grill at Akasya: copper hood, salad counter, skewers under the glass." width="1400" height="1097" />
+      </div>
+      <div class="identity-copy">
+        <h2>You see the copper hood before you sit down.</h2>
+        <p>Two floors on Bold Street. Charcoal at the window. Bread on the table before you ask.</p>
+      </div>
+    </section>
+
+    <section class="food" id="food">
+      <div class="wrap">
+        <h2>Made for sharing.</h2>
+        <figure class="food-chops">
+          <img src="img/chops.jpg" alt="Lamb chops from the charcoal grill, rice, grilled pepper and tomato on a dark marble plate." width="1400" height="1050" loading="lazy" />
+          <figcaption>Lamb chops</figcaption>
+        </figure>
+        <div class="food-pair">
+          <figure>
+            <img src="img/meze.jpg" alt="A spread of meze: hummus, halloumi sticks, sarma, dips and bread on the table." width="1400" height="1400" loading="lazy" />
+            <figcaption>Meze</figcaption>
+          </figure>
+          <figure>
+            <img src="img/terrace.jpg" alt="Chicken shish and güveç on the pavement tables outside Akasya." width="1400" height="1400" loading="lazy" />
+            <figcaption>On the pavement</figcaption>
+          </figure>
+        </div>
+        <div class="food-note">
+          <p>Two courses, £15.95. Sunday to Friday, midday until five.</p>
+          <button class="text-link" type="button" id="mid-menu">Full menu</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="year" id="house">
+      <div class="wrap">
+        <p class="num">2021</p>
+        <p>Open on Bold Street since the summer. The grill has been busy ever since.</p>
+      </div>
+    </section>
+
+    <section class="place" id="find">
+      <div class="wrap place-grid">
+        <div class="place-copy">
+          <h2>Forty-two Bold Street.</h2>
+          <address x-apple-data-detectors="false">
+            Akasya<br />
+            42 Bold Street<br />
+            Liverpool L1 4DS
+          </address>
+          <ul class="hours" id="hours"></ul>
+          <button class="btn" type="button" id="get-dir">Get directions</button>
+        </div>
+        <div class="place-photo">
+          <img src="img/room.jpg" alt="The dining room at Akasya: long banquettes, hanging lights, the grill at the far end." width="1400" height="1400" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="people" id="people">
+      <div class="wrap">
+        <blockquote class="quote-main">
+          We are from Turkey and we know Turkish food very well. And this is the real one.
+          <cite>Tripadvisor</cite>
+        </blockquote>
+        <div class="quote-rest">
+          <blockquote>
+            The lamb shish and meze were absolutely delicious. The staff were so friendly.
+            <cite>Tripadvisor</cite>
+          </blockquote>
+          <blockquote>
+            A real home from home. Food, staff and atmosphere — fabulous.
+            <cite>Tripadvisor</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="reserve" id="book">
+      <div class="wrap">
+        <h2>Come down.</h2>
+        <p>Walk in, or call and we’ll keep a table.</p>
+        <a class="btn" href="tel:+441517097371">Book a table</a>
+        <a class="tel-line" href="tel:+441517097371">0151 709 7371</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-name">Akasya</div>
+      <div class="footer-meta">Turkish bar & grill · 42 Bold Street, Liverpool L1 4DS</div>
+      <div class="footer-links">
+        <a href="tel:+441517097371">0151 709 7371</a>
+        <a href="https://www.instagram.com/akasyaturkishbarandgrill/" rel="noopener noreferrer" target="_blank">Instagram</a>
+        <a href="https://www.tripadvisor.com/Restaurant_Review-g186337-d23431147-Reviews-Akasya-Liverpool_Merseyside_England.html" rel="noopener noreferrer" target="_blank">Tripadvisor</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-book" id="sticky-book">
+    <a class="btn" href="tel:+441517097371">Book a table</a>
+  </div>
+
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="carta" role="dialog" aria-modal="true" aria-labelledby="carta-title" id="carta">
+      <div class="carta-head">
+        <h2 id="carta-title">Menu</h2>
+        <button class="carta-close" type="button" id="close-carta" aria-label="Close menu">×</button>
+      </div>
+      <div class="carta-tabs" role="tablist" id="carta-tabs"></div>
+      <div class="carta-body" id="carta-body"></div>
+    </div>
+  </div>
+
+  <script src="menu.js"></script>
+  <script>
+    (function () {
+      var DIR = "https://www.google.com/maps/dir/?api=1&destination=42+Bold+Street,+Liverpool+L1+4DS";
+      var header = document.getElementById("site-header");
+      var burger = document.getElementById("burger");
+      var drawer = document.getElementById("drawer");
+      var overlay = document.getElementById("overlay");
+      var carta = document.getElementById("carta");
+      var tabsEl = document.getElementById("carta-tabs");
+      var bodyEl = document.getElementById("carta-body");
+      var lastFocus = null;
+      var tab = "grill";
+
+      function setOverflow() {
+        var lock = overlay.classList.contains("open") || drawer.classList.contains("open");
+        document.body.classList.toggle("is-locked", lock);
+      }
+
+      window.addEventListener("scroll", function () {
+        header.classList.toggle("is-solid", window.scrollY > 40);
+      }, { passive: true });
+
+      burger.addEventListener("click", function () {
+        var open = !drawer.classList.contains("open");
+        drawer.classList.toggle("open", open);
+        drawer.hidden = !open;
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+        burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        setOverflow();
+      });
+      document.querySelectorAll(".drawer-link").forEach(function (a) {
+        a.addEventListener("click", function () {
+          drawer.classList.remove("open");
+          drawer.hidden = true;
+          burger.setAttribute("aria-expanded", "false");
+          setOverflow();
+        });
+      });
+
+      function renderCarta() {
+        var MENU = window.AKASYA_MENU || [];
+        tabsEl.innerHTML = MENU.map(function (g) {
+          return '<button type="button" role="tab" aria-selected="' + (g.id === tab) + '" data-id="' + g.id + '">' + g.label + "</button>";
+        }).join("");
+        var g = MENU.find(function (x) { return x.id === tab; }) || MENU[0];
+        bodyEl.innerHTML = '<ul class="carta-list">' + g.items.map(function (n) {
+          return "<li>" + n + "</li>";
+        }).join("") + "</ul>";
+        tabsEl.querySelectorAll("button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            tab = b.getAttribute("data-id");
+            renderCarta();
+            b.focus();
+          });
+        });
+      }
+      renderCarta();
+
+      function focusables() {
+        return carta.querySelectorAll("button, [href], [tabindex]:not([tabindex='-1'])");
+      }
+      function openCarta() {
+        lastFocus = document.activeElement;
+        drawer.classList.remove("open");
+        drawer.hidden = true;
+        burger.setAttribute("aria-expanded", "false");
+        overlay.classList.add("open");
+        overlay.setAttribute("aria-hidden", "false");
+        setOverflow();
+        document.getElementById("close-carta").focus();
+      }
+      function closeCarta() {
+        overlay.classList.remove("open");
+        overlay.setAttribute("aria-hidden", "true");
+        setOverflow();
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+      ["nav-menu", "drawer-menu", "hero-menu", "mid-menu"].forEach(function (id) {
+        document.getElementById(id).addEventListener("click", openCarta);
+      });
+      document.getElementById("close-carta").addEventListener("click", closeCarta);
+      overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) closeCarta();
+      });
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeCarta();
+        if (e.key !== "Tab" || !overlay.classList.contains("open")) return;
+        var f = Array.prototype.slice.call(focusables());
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      });
+
+      document.getElementById("get-dir").addEventListener("click", function () {
+        window.open(DIR, "_blank", "noopener,noreferrer");
+      });
+
+      var hours = [
+        { d: 1, label: "Monday", open: "12:00", close: "22:30" },
+        { d: 2, label: "Tuesday", open: "12:00", close: "22:30" },
+        { d: 3, label: "Wednesday", open: "12:00", close: "22:30" },
+        { d: 4, label: "Thursday", open: "12:00", close: "22:30" },
+        { d: 5, label: "Friday", open: "12:00", close: "22:30" },
+        { d: 6, label: "Saturday", open: "12:00", close: "23:00" },
+        { d: 0, label: "Sunday", open: "12:00", close: "22:30" }
+      ];
+      var londonDay = parseInt(new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London",
+        weekday: "short"
+      }).formatToParts ? null : NaN, 10);
+      var londonDay = parseInt(new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/London",
+        weekday: "short"
+      }).formatToParts ? null : NaN, 10);
+      var wd = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/London" })).getDay();
+      var ul = document.getElementById("hours");
+      ul.innerHTML = hours.map(function (h) {
+        var today = h.d === wd;
+        var label = today ? h.label + " (today)" : h.label;
+        return '<li class="' + (today ? "is-today" : "") + '"><span>' + label + "</span><span>" + h.open + "–" + h.close + "</span></li>";
+      }).join("");
+    })();
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Restaurant","name":"Akasya","alternateName":"Akasya Bar and Grill","servesCuisine":"Turkish","address":{"@type":"PostalAddress","streetAddress":"42 Bold Street","addressLocality":"Liverpool","postalCode":"L1 4DS","addressCountry":"GB"},"telephone":"+441517097371","url":"https://alvarodesigns34.github.io/akasya-liverpool-web/","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Sunday"],"opens":"12:00","closes":"22:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"12:00","closes":"23:00"}]}
+  </script>
+</body>
+</html>
